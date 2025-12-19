@@ -1,82 +1,54 @@
-# Lightweight React Template for KAVIA
+# Rainbow Burst Reader (Frontend only)
 
-This project provides a minimal React template with a clean, modern UI and minimal dependencies.
+A simple React app to discover books by genre using public Open Library APIs. No backend required.
 
-## Features
+## Quick start
 
-- **Lightweight**: No heavy UI frameworks - uses only vanilla CSS and React
-- **Modern UI**: Clean, responsive design with KAVIA brand styling
-- **Fast**: Minimal dependencies for quick loading times
-- **Simple**: Easy to understand and modify
+In the `reading_app_frontend` folder:
 
-## Getting Started
+1. Install dependencies
+   - `npm install`
+2. Start the dev server
+   - `npm start`
+3. Open http://localhost:3000
 
-In the project directory, you can run:
+The preview system is configured for port 3000.
 
-### `npm start`
+## What you can do
 
-Runs the app in development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Select a genre (Fiction, Mystery, Fantasy, Science, History, Romance, Thriller, Young Adult, Nonfiction)
+- Auto-fetches books for the selected genre from Open Library Subjects
+- View a responsive grid of book cards with cover, title, author(s), and first publish year
+- Click a card to open a modal with more details (subjects and description loaded from the Works API)
+- Load more results if available
 
-### `npm test`
+## APIs used
 
-Launches the test runner in interactive watch mode.
+- Subjects endpoint:
+  - `https://openlibrary.org/subjects/{subject}.json?limit=20&offset=...`
+- Works endpoint (for details):
+  - `https://openlibrary.org/works/{work_key}.json`
+- Covers:
+  - `https://covers.openlibrary.org/b/id/{coverId}-M.jpg`
 
-### `npm run build`
+No API keys are required.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Environment variables (optional)
 
-## Customization
+- `REACT_APP_API_BASE` — If provided, used as base for Open Library API (defaults to `https://openlibrary.org`)
 
-### Colors
-
-The main brand colors are defined as CSS variables in `src/App.css`:
-
-```css
-:root {
-  --kavia-orange: #E87A41;
-  --kavia-dark: #1A1A1A;
-  --text-color: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --border-color: rgba(255, 255, 255, 0.1);
-}
+Create a `.env` file in this directory if needed:
+```
+REACT_APP_API_BASE=https://openlibrary.org
 ```
 
-### Components
+## Accessibility
 
-This template uses pure HTML/CSS components instead of a UI framework. You can find component styles in `src/App.css`. 
+- Images have alt text
+- Modal traps focus on the Close button and can be dismissed by clicking the backdrop or pressing Escape
+- Buttons and controls have ARIA labels and status regions update with `aria-live`
 
-Common components include:
-- Buttons (`.btn`, `.btn-large`)
-- Container (`.container`)
-- Navigation (`.navbar`)
-- Typography (`.title`, `.subtitle`, `.description`)
+## Tech
 
-## Learn More
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- React 18 + create-react-app tooling
+- No UI framework; custom CSS (see `src/styles.css`) with Rainbow Burst theme
